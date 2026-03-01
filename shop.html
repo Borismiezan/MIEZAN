@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIEZAN | Le Catalogue</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body style="padding-top: 80px;"> <!-- Padding for fixed navbar -->
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">MIEZAN</a>
+            <ul class="nav-links">
+                <li><a href="index.html#accueil">Accueil</a></li>
+                <li><a href="shop.html" style="color: var(--accent-color);">Catalogue</a></li>
+                <li><a href="index.html#histoire">Notre Histoire</a></li>
+            </ul>
+            <div class="nav-icons">
+                <button class="icon-btn" id="login-btn" aria-label="Connexion">
+                    <ion-icon name="person-outline"></ion-icon>
+                </button>
+                <button class="icon-btn" id="cart-btn" aria-label="Panier">
+                    <ion-icon name="bag-outline"></ion-icon>
+                    <span class="cart-count">0</span>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <button class="close-menu" id="close-menu"><ion-icon name="close-outline"></ion-icon></button>
+            <ul class="mobile-nav-links">
+                <li><a href="index.html#accueil">Accueil</a></li>
+                <li><a href="shop.html">Catalogue</a></li>
+                <li><a href="index.html#histoire">Notre Histoire</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Votre Panier</h3>
+            <button class="close-cart" id="close-cart"><ion-icon name="close-outline"></ion-icon></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be injected here via JS -->
+            <p class="empty-cart-msg">Votre panier est vide.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-price">0 FCFA</span>
+            </div>
+            <button class="checkout-btn">Commander</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-overlay" id="checkout-overlay"></div>
+    <div class="checkout-modal" id="checkout-modal">
+        <button class="close-checkout" id="close-checkout"><ion-icon name="close-outline"></ion-icon></button>
+        <div class="login-header">
+            <h3>Finaliser la commande</h3>
+            <p>Veuillez entrer vos informations de livraison.</p>
+        </div>
+        <form class="checkout-form" id="checkout-form">
+            <div class="form-group">
+                <label for="checkout-name">Nom complet</label>
+                <input type="text" id="checkout-name" placeholder="Votre nom complet" required>
+            </div>
+            <div class="form-group">
+                <label for="checkout-address">Adresse de livraison</label>
+                <input type="text" id="checkout-address" placeholder="Quartier, Ville" required>
+            </div>
+            <div class="form-group">
+                <label for="checkout-phone">Téléphone</label>
+                <input type="tel" id="checkout-phone" placeholder="Numéro de téléphone" required>
+            </div>
+            <div class="form-group">
+                <label for="checkout-payment">Mode de paiement</label>
+                <select id="checkout-payment" required
+                    style="width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); background: var(--secondary-color); font-family: var(--font-body); font-size: 1rem; outline: none;">
+                    <option value="livraison">Paiement à la livraison</option>
+                    <option value="mobile_money">Mobile Money</option>
+                    <option value="carte">Carte bancaire</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary checkout-submit" style="width: 100%; margin-top: 15px;">Confirmer
+                la commande</button>
+        </form>
+    </div>
+
+    <!-- Auth Modal (Login / Register) -->
+    <div class="login-overlay" id="login-overlay"></div>
+    <div class="login-modal" id="login-modal">
+        <button class="close-login" id="close-login"><ion-icon name="close-outline"></ion-icon></button>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login">Connexion</button>
+            <button class="auth-tab" id="tab-register">Créer un compte</button>
+        </div>
+
+        <!-- Fenêtre de Connexion -->
+        <div class="auth-content active" id="content-login">
+            <div class="login-header">
+                <h3>Bienvenue</h3>
+                <p>Accédez à votre compte MIEZAN</p>
+            </div>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="login-email">Adresse Email</label>
+                    <input type="email" id="login-email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox"> Se souvenir de moi
+                    </label>
+                    <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+                </div>
+                <button type="submit" class="btn-primary login-submit" style="width: 100%; margin-top: 15px;">Se
+                    Connecter</button>
+            </form>
+        </div>
+
+        <!-- Fenêtre de Création de Compte -->
+        <div class="auth-content" id="content-register">
+            <div class="login-header">
+                <h3>Nouveau Client</h3>
+                <p>Rejoignez l'univers MIEZAN</p>
+            </div>
+            <form class="register-form">
+                <div class="form-group">
+                    <label for="reg-name">Nom complet</label>
+                    <input type="text" id="reg-name" placeholder="Votre nom" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Adresse Email</label>
+                    <input type="email" id="reg-email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Mot de passe</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" required> J'accepte les <a href="#"
+                            style="color: var(--primary-color); text-decoration: underline;">conditions générales</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary login-submit" style="width: 100%; margin-top: 15px;">Créer mon
+                    compte</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shop Page Content -->
+    <section class="collection section-padding">
+        <div class="container line-bottom">
+            <div class="section-title reveal">
+                <h2>Le Catalogue Complet</h2>
+                <p>Découvrez l'ensemble de notre collection de luxe.</p>
+            </div>
+
+            <!-- Category Filter (Visual Only for now) -->
+            <div class="filters reveal" style="text-align: center; margin-bottom: 40px;">
+                <button class="btn-outline" style="margin: 0 5px; background: var(--primary-color); color: white;">Tout
+                    Afficher</button>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>MIEZAN</h3>
+                <p>L'art de l'élégance.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Liens Utiles</h4>
+                <ul>
+                    <li><a href="index.html#accueil">Accueil</a></li>
+                    <li><a href="shop.html">Catalogue</a></li>
+                    <li><a href="index.html#histoire">Histoire</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>Abidjan, Côte d'Ivoire</p>
+                <p>contact@miezan.ci</p>
+                <div class="social-links">
+                    <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                    <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                </div>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <form id="newsletter-form">
+                    <input type="email" placeholder="Votre email" required>
+                    <button type="submit">S'abonner</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MIEZAN. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Custom JS -->
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
