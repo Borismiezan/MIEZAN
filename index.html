@@ -30,8 +30,15 @@
                 <li><a href="index.html#histoire">Notre Histoire</a></li>
             </ul>
             <div class="nav-icons">
+                <button class="icon-btn" id="search-btn" aria-label="Recherche">
+                    <ion-icon name="search-outline"></ion-icon>
+                </button>
                 <button class="icon-btn" id="login-btn" aria-label="Connexion">
                     <ion-icon name="person-outline"></ion-icon>
+                </button>
+                <button class="icon-btn" id="wishlist-btn" aria-label="Favoris">
+                    <ion-icon name="heart-outline"></ion-icon>
+                    <span class="wishlist-count" id="wishlist-count-badge">0</span>
                 </button>
                 <button class="icon-btn" id="cart-btn" aria-label="Panier">
                     <ion-icon name="bag-outline"></ion-icon>
@@ -175,6 +182,69 @@
             </form>
         </div>
     </div>
+
+    <!-- Search Modal -->
+    <div class="search-overlay" id="search-overlay">
+        <button class="close-search" id="close-search"><ion-icon name="close-outline"></ion-icon></button>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Rechercher un produit ou une catégorie...">
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="product-overlay" id="product-overlay"></div>
+    <div class="product-modal" id="product-modal">
+        <button class="close-product" id="close-product"><ion-icon name="close-outline"></ion-icon></button>
+        <div class="product-modal-content" id="product-modal-content">
+            <!-- Injected dynamically via JS -->
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div class="dashboard-overlay" id="dashboard-overlay"></div>
+    <div class="dashboard-modal" id="dashboard-modal">
+        <button class="close-dashboard" id="close-dashboard"><ion-icon name="close-outline"></ion-icon></button>
+        <div class="dashboard-layout">
+            <div class="dashboard-sidebar">
+                <h3>Mon Compte</h3>
+                <ul class="dashboard-tabs">
+                    <li class="dashboard-tab active" data-tab="tab-orders">Mes Commandes</li>
+                    <li class="dashboard-tab" data-tab="tab-wishlist">Ma Wishlist</li>
+                    <li class="dashboard-tab" data-tab="tab-profile">Profil & Adresses</li>
+                    <li class="dashboard-tab logout-btn" id="logout-btn">Déconnexion</li>
+                </ul>
+            </div>
+            <div class="dashboard-content-area">
+                <div class="dashboard-content active" id="tab-orders">
+                    <h4>Historique des Commandes</h4>
+                    <p class="text-light">Vous n'avez pas encore passé de commande.</p>
+                </div>
+                <div class="dashboard-content" id="tab-wishlist">
+                    <h4>Ma Liste d'Envies</h4>
+                    <div class="product-grid" id="wishlist-grid"
+                        style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+                <div class="dashboard-content" id="tab-profile">
+                    <h4>Mes Informations</h4>
+                    <form class="profile-form">
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" placeholder="Votre nom complet">
+                        </div>
+                        <div class="form-group">
+                            <label>Adresse par défaut</label>
+                            <input type="text" placeholder="Quartier, Ville">
+                        </div>
+                        <button type="button" class="btn-primary" style="margin-top: 15px;">Enregistrer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <section class="hero" id="accueil">
         <div class="hero-bg">
             <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=2071&auto=format&fit=crop"
